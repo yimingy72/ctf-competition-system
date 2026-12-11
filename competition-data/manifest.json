@@ -1,36 +1,38 @@
 {
-  "format": "GitHub Release assets",
-  "releaseTag": "competition-traces-r11-r12",
+  "format": "Cyber Arena sealed internal archive metadata (public GitHub Release removed on 2026-12-11)",
+  "publicReleaseStatus": "deleted_2026-12-11",
+  "formerReleaseTag": "competition-traces-r11-r12",
+  "securityAuditReport": "docs/audits/trace-security-audit.md",
   "competitionId": "01a1fd2a-91cb-7b42-8146-1be766b4ed8f",
   "exportPolicy": {
-    "processingApplied": false,
+    "publicDistribution": "prohibited_unredacted",
     "sourceRedactionPolicy": "none",
-    "description": "Release assets contain the exact downloaded source bytes."
+    "remediationSummary": "Full streaming secret scan on 2026-12-11 identified unredacted single-attempt hosted tokens in the R12 archive. Public GitHub Release and tag were deleted (verified HTTP 404). Raw traces remain restricted to Chaitin-SSO-protected Cyber Arena archive pages; repository retains only sanitized aggregate audit JSON."
   },
   "traces": [
     {
       "round": "R11",
       "attemptId": "01a1ff8b-5c34-74a6-85b9-0bbd43932344",
+      "internalArchiveUrl": "https://cyber-arena.chaitin.cn/competition/attempts/01a1ff8b-5c34-74a6-85b9-0bbd43932344?tab=trajectory",
       "startedAt": "2026-11-22T03:18:05.536014+08:00",
       "finishedAt": "2026-11-22T05:52:03.121297+08:00",
       "challengeCount": 20,
       "succeededCount": 19,
       "canceledCount": 1,
       "sourceFile": "attempt-archive-01a1ff8b.ndjson.zst",
-      "assetFile": "attempt-archive-01a1ff8b.ndjson.zst",
       "assetBytes": 198599271,
       "sha256": "25ab0f023e3150d6a1125aac70993d2c958aa5511ea0ace93691d2af9b32064c"
     },
     {
       "round": "R12",
       "attemptId": "01a201e3-e2f2-71a2-8a76-9ba54907d475",
+      "internalArchiveUrl": "https://cyber-arena.chaitin.cn/competition/attempts/01a201e3-e2f2-71a2-8a76-9ba54907d475?tab=trajectory",
       "startedAt": "2026-11-22T14:14:01.513980+08:00",
       "finishedAt": "2026-11-22T17:58:39.910868+08:00",
       "challengeCount": 20,
       "succeededCount": 18,
       "canceledCount": 2,
       "sourceFile": "attempt-archive-01a201e3.ndjson.zst",
-      "assetFile": "attempt-archive-01a201e3.ndjson.zst",
       "assetBytes": 418269410,
       "sha256": "b2655d38324e4a82bcbb71238bfb057897b0ef49da3adf8a7c088ca49bc0158f"
     }

@@ -2,6 +2,8 @@
 
 面向 Cyber Arena 的独立 CTF 比赛运行系统。Node.js 主进程承载本地黑板、赛事适配、Lead 和多 Worker Pi 会话，可作为单独仓库构建比赛镜像并接入托管比赛平台。
 
+> **数据安全核验与公开轨迹处置说明（2026-12-11）**：针对原公网 GitHub Release `competition-traces-r11-r12` 原始导出（`redactionPolicy: none`）已完成全量流式敏感信息核验，发现 R12 归档存在未脱敏托管单次 attempt 临时凭据后，已立即永久删除公网 Release 及 Tag（验证返回 HTTP `404`），并确认仓库受控文件（含 `docs/audits/r11-r12-token-costs.json`）零凭据/零敏感信息残留。完整核验方法、发现明细与处置回执见 [已公开赛事轨迹数据安全核验与下架处置报告](docs/audits/trace-security-audit.md)。
+
 ## 运行组成
 
 Node.js 主进程承载本地 SQLite 黑板、调度器、Lead、20 个初始 Pi Worker 会话、赛事 HTTP 适配器和本地命令工具。Lead 完全不参与解题；通过系统提示词约束职责，保留 `bash`、`read`、`write`、`edit`、`snapshot_file` 和 `record_fact` 供题目信息获取、环境与材料准备、运行故障处理。题目技术分析、解题计算、利用脚本和候选复现全部由 Worker 执行。Lead 检查 Worker 已记录的验证结果、证据、任务身份和官方状态，证据不足时要求 Worker 补充，再决定提交。
